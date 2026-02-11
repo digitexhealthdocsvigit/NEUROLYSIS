@@ -421,133 +421,58 @@ export class ReferralSystem {
 }
 
 /**
- * Golden Frame UI Component
+ * Get frame display data for UI rendering
  */
-export const GoldenFrameComponent = ({ frameId, isUnlocked }: { frameId: string; isUnlocked: boolean }) => {
-  const frame = GOLDEN_FRAMES[frameId];
-  
-  const getFrameStyle = () => {
-    switch (frameId) {
-      case 'neural_observer':
-        return {
-          background: 'linear-gradient(45deg, #00ff88, #00cc66)',
-          boxShadow: '0 0 20px rgba(0, 255, 136, 0.5)',
-          animation: 'pulse 2s infinite'
-        };
-      case 'quantum_analyst':
-        return {
-          background: 'linear-gradient(45deg, #ff6b6b, #4ecdc4)',
-          boxShadow: '0 0 25px rgba(255, 107, 107, 0.6)',
-          animation: 'float 3s ease-in-out infinite'
-        };
-      case 'symmetry_master':
-        return {
-          background: 'linear-gradient(45deg, #ffd700, #ffed4e)',
-          boxShadow: '0 0 30px rgba(255, 215, 0, 0.7)',
-          animation: 'glow 2s infinite'
-        };
-      case 'neural_sovereign':
-        return {
-          background: 'linear-gradient(45deg, #f8f8ff, #e5e4e2)',
-          boxShadow: '0 0 35px rgba(248, 248, 255, 0.8)',
-          animation: 'crown 4s infinite'
-        };
-      case 'algorithm_breaker':
-        return {
-          background: 'linear-gradient(45deg, #00ff00, #008000)',
-          boxShadow: '0 0 40px rgba(0, 255, 0, 0.9)',
-          animation: 'matrix 1s infinite'
-        };
-      default:
-        return {
-          background: '#333',
-          boxShadow: '0 0 10px rgba(0, 0, 0, 0.5)'
-        };
-    }
-  };
+export const getFrameDisplayData = (frameKey: string, isUnlocked: boolean = false) => {
+  const frame = GOLDEN_FRAMES[frameKey];
+  if (!frame) return null;
 
   const getRarityColor = () => {
     switch (frame.rarity) {
-      case 'common': return '#00ff88';
-      case 'rare': return '#4ecdc4';
-      case 'epic': return '#ffd700';
-      case 'legendary': return '#f8f8ff';
-      default: return '#666';
+      case 'common': return '#9CA3AF';
+      case 'rare': return '#3B82F6';
+      case 'epic': return '#A855F7';
+      case 'legendary': return '#F59E0B';
+      default: return '#9CA3AF';
     }
   };
 
-  return (
-    <View style={[
-      styles.frameContainer,
-      getFrameStyle(),
-      !isUnlocked && styles.lockedFrame
-    ]}>
-      <View style={styles.frameHeader}>
-        <Text style={[styles.frameName, { color: getRarityColor() }]}>
-          {frame.name}
-        </Text>
-        <Text style={[styles.frameRarity, { color: getRarityColor() }]}>
-          {frame.rarity.toUpperCase()}
-        </Text>
-      </View>
-      <Text style={styles.frameDescription}>
-        {frame.description}
-      </Text>
-      {!isUnlocked && (
-        <View style={styles.lockedOverlay}>
-          <Text style={styles.lockedText}>🔒 LOCKED</Text>
-        </View>
-      )}
-    </View>
-  );
+  const getFrameStyle = () => {
+    switch (frame.rarity) {
+      case 'common': return { backgroundColor: '#374151', borderColor: '#9CA3AF' };
+      case 'rare': return { backgroundColor: '#1E3A8A', borderColor: '#3B82F6' };
+      case 'epic': return { backgroundColor: '#581C87', borderColor: '#A855F7' };
+      case 'legendary': return { backgroundColor: '#92400E', borderColor: '#F59E0B' };
+      default: return { backgroundColor: '#374151', borderColor: '#9CA3AF' };
+    }
+  };
+
+  return {
+    frame,
+    rarityColor: getRarityColor(),
+    frameStyle: getFrameStyle(),
+    isUnlocked
+  };
 };
 
-const styles = {
-  frameContainer: {
-    padding: 20,
-    borderRadius: 15,
-    marginVertical: 10,
-    position: 'relative',
-    overflow: 'hidden'
-  },
-  lockedFrame: {
-    opacity: 0.6,
-    backgroundColor: '#1a1a1a'
-  },
-  frameHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 10
-  },
-  frameName: {
-    fontSize: 18,
-    fontWeight: 'bold'
-  },
-  frameRarity: {
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 1
-  },
-  frameDescription: {
-    fontSize: 14,
-    color: '#ccc',
-    lineHeight: 20
-  },
-  lockedOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  lockedText: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#888'
+// Frame display helper functions for UI components
+export const getFrameRarityColor = (rarity: string): string => {
+  switch (rarity) {
+    case 'common': return '#9CA3AF';
+    case 'rare': return '#3B82F6';
+    case 'epic': return '#A855F7';
+    case 'legendary': return '#F59E0B';
+    default: return '#9CA3AF';
+  }
+};
+
+export const getFrameStyle = (rarity: string) => {
+  switch (rarity) {
+    case 'common': return { backgroundColor: '#374151', borderColor: '#9CA3AF' };
+    case 'rare': return { backgroundColor: '#1E3A8A', borderColor: '#3B82F6' };
+    case 'epic': return { backgroundColor: '#581C87', borderColor: '#A855F7' };
+    case 'legendary': return { backgroundColor: '#92400E', borderColor: '#F59E0B' };
+    default: return { backgroundColor: '#374151', borderColor: '#9CA3AF' };
   }
 };
 

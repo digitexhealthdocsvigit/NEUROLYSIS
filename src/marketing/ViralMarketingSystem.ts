@@ -290,7 +290,7 @@ export class ViralMarketingSystem {
   /**
    * Get Active Campaigns
    */
-  async getActiveCampaigns(): Promise<ViralCampaign[]>> {
+  async getActiveCampaigns(): Promise<ViralCampaign[]> {
     return Array.from(this.activeCampaigns.values());
   }
 
