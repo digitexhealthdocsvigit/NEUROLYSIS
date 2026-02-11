@@ -1,0 +1,119 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# API Keys and Secrets
+*.key
+*.pem
+secrets/
+config/secrets.json
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# Dependency directories
+jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# Supabase
+.supabase/
+
+# Temporary folders
+tmp/
+temp/
+
+# Local development files
+*.local
+local.config.js
+
+# Database
+*.db
+*.sqlite
+
+# NVIDIA API Keys (CRITICAL - NEVER COMMIT)
+NVIDIA_API_KEY=
+NEUROLYSIS_NVIDIA_KEY=
+vonage_api_key=
+vonage_api_secret=
+
+# RevenueCat Keys
+revenuecat_api_key=
+revenuecat_secret=
+
+# Razorpay Keys
+razorpay_key_id=
+razorpay_key_secret=
+
+# Supabase Keys
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+
+# Application-specific sensitive files
+src/config/keys.ts
+src/services/api-keys.ts
+api/nvidia-key.js
+
+# Backup files
+*.bak
+*.backup
+*.orig
+
+# Package lock files (optional - uncomment if needed)
+# package-lock.json
+# yarn.lock
