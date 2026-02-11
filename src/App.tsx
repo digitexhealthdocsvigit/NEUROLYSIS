@@ -22,6 +22,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { NeuralAdviceDemo } from '@/components/NeuralAdviceDemo';
 import './App.css';
 
 // Navigation Component
@@ -857,6 +858,11 @@ function App() {
         <ScienceSection />
         <SolutionsSection />
         <EnterpriseSection />
+        <section className="py-16 bg-gray-900/50">
+          <div className="max-w-6xl mx-auto px-4">
+            <NeuralAdviceDemo />
+          </div>
+        </section>
       </main>
       <Footer />
     </div>
