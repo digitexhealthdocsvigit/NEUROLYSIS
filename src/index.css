@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 43 40% 75%;
+    --card: 0 0% 6%;
+    --card-foreground: 43 40% 75%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 43 40% 75%;
+    --primary: 43 50% 52%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 43 40% 75%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 43 20% 55%;
+    --accent: 43 50% 52%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 43 30% 25%;
+    --input: 0 0% 15%;
+    --ring: 43 50% 52%;
+    --radius: 0.5rem;
+    
+    --gold: 43 50% 52%;
+    --gold-light: 43 60% 65%;
+    --gold-dark: 43 40% 40%;
+    --obsidian: 0 0% 4%;
+    --obsidian-light: 0 0% 8%;
+    --obsidian-lighter: 0 0% 12%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', serif;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+  
+  .text-gold-light {
+    color: hsl(var(--gold-light));
+  }
+  
+  .bg-obsidian {
+    background-color: hsl(var(--obsidian));
+  }
+  
+  .bg-obsidian-light {
+    background-color: hsl(var(--obsidian-light));
+  }
+  
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+  
+  .glow-gold {
+    box-shadow: 0 0 20px hsl(var(--gold) / 0.3),
+                0 0 40px hsl(var(--gold) / 0.2),
+                0 0 60px hsl(var(--gold) / 0.1);
+  }
+  
+  .text-glow-gold {
+    text-shadow: 0 0 10px hsl(var(--gold) / 0.5),
+                 0 0 20px hsl(var(--gold) / 0.3);
+  }
+  
+  .gradient-gold {
+    background: linear-gradient(135deg, 
+      hsl(var(--gold)) 0%, 
+      hsl(var(--gold-light)) 50%, 
+      hsl(var(--gold)) 100%);
+  }
+  
+  .gradient-obsidian {
+    background: linear-gradient(180deg,
+      hsl(var(--obsidian)) 0%,
+      hsl(var(--obsidian-light)) 50%,
+      hsl(var(--obsidian)) 100%);
+  }
+  
+  .glass-obsidian {
+    background: hsl(var(--obsidian) / 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  
+  .neural-grid {
+    background-image: 
+      linear-gradient(hsl(var(--gold) / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--gold) / 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  
+  .animate-pulse-gold {
+    animation: pulse-gold 3s ease-in-out infinite;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+@keyframes pulse-gold {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 20px hsl(var(--gold) / 0.3);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 40px hsl(var(--gold) / 0.5);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--obsidian));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--gold) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--gold) / 0.5);
+}
+
+/* Selection styling */
+::selection {
+  background: hsl(var(--gold) / 0.3);
+  color: hsl(var(--gold-light));
+}
